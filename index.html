@@ -1,0 +1,978 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SACCO | Member Portal</title>
+
+<style>
+:root {
+    --green:#176B43;
+    --dark:#10452F;
+    --light:#E8F4EC;
+    --yellow:#F4C542;
+    --orange:#F28C28;
+    --bg:#F5F8F4;
+    --white:#fff;
+    --text:#23352B;
+    --muted:#75847A;
+    --border:#E4EAE4;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+.app{display:flex;min-height:100vh}
+
+.sidebar{
+    width:250px;
+    background:var(--dark);
+    color:white;
+    position:fixed;
+    inset:0 auto 0 0;
+    padding:25px 17px;
+    z-index:100;
+    overflow-y:auto;
+}
+
+.logo{padding:10px 12px 28px;border-bottom:1px solid #ffffff25}
+.logo h2{font-size:24px}
+.logo span{color:var(--yellow)}
+.logo p{font-size:10px;color:#c5d8cc;margin-top:8px;letter-spacing:1px}
+
+.menu-label{
+    font-size:10px;
+    color:#a9c2b2;
+    margin:25px 12px 12px;
+    letter-spacing:1px;
+}
+
+.nav-btn{
+    width:100%;
+    background:transparent;
+    color:#d6e4da;
+    border:0;
+    padding:13px;
+    text-align:left;
+    border-radius:6px;
+    margin-bottom:5px;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.nav-btn:hover,.nav-btn.active{
+    background:#ffffff18;
+    color:var(--yellow);
+}
+
+.nav-btn.active{border-left:3px solid var(--yellow)}
+
+.sidebar-bottom{
+    margin-top:35px;
+    padding:15px 12px;
+    border-top:1px solid #ffffff25;
+    font-size:11px;
+    color:#c4d4ca;
+    line-height:1.8;
+}
+
+.main{margin-left:250px;width:calc(100% - 250px);min-width:0}
+
+.topbar{
+    background:white;
+    height:75px;
+    padding:0 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:50;
+}
+
+.topbar h3{font-size:17px}
+.topbar small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+
+.view-tag{
+    background:var(--light);
+    color:var(--green);
+    padding:9px 12px;
+    border-radius:5px;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.menu-toggle{
+    display:none;
+    background:var(--green);
+    color:white;
+    border:0;
+    padding:10px;
+    border-radius:5px;
+}
+
+.content{padding:28px;max-width:1450px;margin:auto}
+
+.page{display:none;animation:fade .2s}
+.page.active{display:block}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(5px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.heading{margin-bottom:24px}
+.heading h1{font-size:25px;margin-bottom:8px}
+.heading p{font-size:13px;color:var(--muted);line-height:1.6}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:22px;
+}
+
+.card,.section{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:20px;
+    box-shadow:0 2px 7px #183c2008;
+    margin-bottom:18px;
+    min-width:0;
+}
+
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-value{font-size:25px;color:var(--dark);margin:14px 0 7px}
+.stat-foot{font-size:11px;color:var(--muted)}
+
+.grid-2{
+    display:grid;
+    grid-template-columns:1.35fr 1fr;
+    gap:18px;
+    margin-bottom:20px;
+}
+
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:19px;
+}
+
+.section-title h3{font-size:15px}
+.section-title small{font-size:11px;color:var(--muted)}
+
+.badge{
+    display:inline-block;
+    padding:6px 9px;
+    border-radius:4px;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.green{background:var(--light);color:var(--green)}
+.yellow{background:#FFF5D1;color:#856000}
+.orange{background:#FFF0E1;color:#A74C0A}
+.red{background:#FCE9E8;color:#a52c2c}
+
+.notice{
+    background:#FFF2DE;
+    border-left:4px solid var(--orange);
+    padding:17px;
+    font-size:12px;
+    line-height:1.7;
+    border-radius:6px;
+    margin-bottom:20px;
+}
+
+.progress-item{margin-bottom:23px}
+.progress-info{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:9px;
+    font-size:12px;
+}
+
+.progress-info span{color:var(--muted)}
+.progress{
+    height:9px;
+    background:#e9eee9;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.bar{height:100%;background:var(--green);border-radius:20px}
+.bar.yellow{background:var(--yellow)}
+.bar.orange{background:var(--orange)}
+
+.payout{
+    padding:17px;
+    border:1px solid var(--border);
+    border-left:4px solid var(--green);
+    border-radius:7px;
+    margin-bottom:12px;
+}
+
+.payout.orange-border{border-left-color:var(--orange)}
+.payout h4{font-size:14px;margin:12px 0 6px}
+.amount{font-size:24px;font-weight:bold;color:var(--green)}
+.amount.orange-text{color:var(--orange)}
+.payout p{font-size:11px;color:var(--muted);line-height:1.7;margin-top:7px}
+
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+th{text-align:left;background:#F5F8F4;padding:13px;font-size:11px;color:var(--muted)}
+td{padding:15px 13px;border-bottom:1px solid var(--border);font-size:12px}
+
+.loan-total{
+    background:var(--dark);
+    color:white;
+    border-radius:9px;
+    padding:25px;
+    margin-bottom:20px;
+}
+
+.loan-total p{color:#c9d9ce;font-size:12px}
+.loan-total h2{font-size:32px;margin:12px 0}
+
+.borrower{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:17px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.borrower:last-child{border:0}
+.borrower h4{font-size:13px;margin-bottom:5px}
+.borrower small{font-size:11px;color:var(--muted)}
+.borrower strong{font-size:15px;color:var(--green);white-space:nowrap}
+
+.rule{
+    display:flex;
+    gap:14px;
+    padding:17px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.rule:last-child{border:0}
+.rule-number{
+    background:var(--light);
+    color:var(--green);
+    border-radius:6px;
+    width:30px;
+    height:30px;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+    font-weight:bold;
+}
+
+.rule h4{font-size:13px;margin-bottom:5px}
+.rule p{font-size:12px;color:var(--muted);line-height:1.6}
+
+footer{
+    padding:24px;
+    text-align:center;
+    color:var(--muted);
+    font-size:11px;
+    border-top:1px solid var(--border);
+}
+
+@media(max-width:1050px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid-2{grid-template-columns:1fr}
+}
+
+@media(max-width:700px){
+    .sidebar{transform:translateX(-100%);transition:.25s}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;width:100%}
+    .topbar{padding:0 14px}
+    .menu-toggle{display:block}
+    .content{padding:17px 12px}
+    .card,.section{padding:15px}
+    .stat-value{font-size:21px}
+    .heading h1{font-size:22px}
+}
+
+@media(max-width:370px){
+    .stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+    <div class="logo">
+        <h2>DILLGIT<span>SACCO.</span></h2>
+        <p>MEMBER PORTAL</p>
+    </div>
+
+    <p class="menu-label">MAIN MENU</p>
+    <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
+    <button class="nav-btn" data-page="groups">▤ Group Progress</button>
+    <button class="nav-btn" data-page="payouts">↗ Payouts</button>
+    <button class="nav-btn" data-page="savings">◈ Savings</button>
+    <button class="nav-btn" data-page="loans">⇄ Loans</button>
+    <button class="nav-btn" data-page="reports">▥ Financial Summary</button>
+
+    <p class="menu-label">INFORMATION</p>
+    <button class="nav-btn" data-page="rules">☷ SACCO Rules</button>
+
+    <div class="sidebar-bottom">
+        <strong>SACCO MEMBER PORTAL</strong><br>
+        Read-only access<br>
+        Financial transparency
+    </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div>
+            <h3 id="pageTitle">Dashboard</h3>
+            <small>SACCO Progress Portal</small>
+        </div>
+    </div>
+    <span class="view-tag">● VIEW ONLY</span>
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+
+<div class="heading">
+    <h1>SACCO Overview</h1>
+    <p>Monitor contributions, payouts, savings and loans.</p>
+</div>
+
+<div class="notice">
+    <strong>Saturday, 5 December 2026 – SACCO Update</strong><br>
+    Group 1 and Group 2 have recorded their latest payouts.
+    Group 3 is scheduled to begin on Monday, 7 December 2026.
+</div>
+
+<div class="stats">
+
+    <div class="card">
+        <p class="stat-label">Total Members</p>
+        <h2 class="stat-value">34</h2>
+        <p class="stat-foot">Across 3 groups</p>
+    </div>
+
+    <div class="card">
+        <p class="stat-label">Total Groups</p>
+        <h2 class="stat-value">3</h2>
+        <p class="stat-foot">2 active, 1 upcoming</p>
+    </div>
+
+    <div class="card">
+        <p class="stat-label">Recorded Savings</p>
+        <h2 class="stat-value">KES 700</h2>
+        <p class="stat-foot">4 savings records</p>
+    </div>
+
+    <div class="card">
+        <p class="stat-label">Loans Issued</p>
+        <h2 class="stat-value">KES 2,700</h2>
+        <p class="stat-foot">3 borrowers</p>
+    </div>
+
+</div>
+
+<div class="grid-2">
+
+<div class="section">
+    <div class="section-title">
+        <h3>Group Progress</h3>
+        <small>Payout positions</small>
+    </div>
+
+    <div class="progress-item">
+        <div class="progress-info">
+            <strong>Group 1 – KES 100</strong>
+            <span>4 / 12</span>
+        </div>
+        <div class="progress">
+            <div class="bar" style="width:33.33%"></div>
+        </div>
+        <small>Member 4 has received</small>
+    </div>
+
+    <div class="progress-item">
+        <div class="progress-info">
+            <strong>Group 2 – KES 200</strong>
+            <span>10 / 14</span>
+        </div>
+        <div class="progress">
+            <div class="bar yellow" style="width:71.43%"></div>
+        </div>
+        <small>Member 10 has received</small>
+    </div>
+
+    <div class="progress-item">
+        <div class="progress-info">
+            <strong>Group 3 – KES 50</strong>
+            <span>0 / 8</span>
+        </div>
+        <div class="progress">
+            <div class="bar orange" style="width:0%"></div>
+        </div>
+        <small>Starts Monday</small>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">
+        <h3>Today's Payouts</h3>
+        <span class="badge green">2 recorded</span>
+    </div>
+
+    <div class="payout">
+        <span class="badge green">GROUP 1</span>
+        <h4>Sifuna Nelima</h4>
+        <div class="amount">KES 1,100</div>
+        <p>12 members × KES 100 contribution, excluding recipient.</p>
+        <p>Phone details hidden.</p>
+    </div>
+
+    <div class="payout orange-border">
+        <span class="badge orange">GROUP 2</span>
+        <h4>Chrispinus W</h4>
+        <div class="amount orange-text">KES 2,600</div>
+        <p>14 members × KES 200 contribution, excluding recipient.</p>
+        <p>Phone details hidden.</p>
+    </div>
+</div>
+
+</div>
+
+<div class="section">
+    <div class="section-title">
+        <h3>Financial Snapshot</h3>
+        <small>Available records</small>
+    </div>
+
+    <div class="grid-2" style="margin:0">
+        <div>
+            <p class="stat-label">Total savings</p>
+            <h2 style="color:var(--green);margin:10px 0">KES 700</h2>
+        </div>
+        <div>
+            <p class="stat-label">Total loans issued</p>
+            <h2 style="color:var(--orange);margin:10px 0">KES 2,700</h2>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title"><h3>Upcoming Group</h3></div>
+    <h2 style="color:var(--orange)">Group 3</h2>
+    <p style="font-size:13px;margin:10px 0">
+        8 members · KES 50 per contribution
+    </p>
+    <p style="font-size:12px;color:var(--muted)">
+        Monday and Thursday · Starting 7 December 2026
+    </p>
+    <h2 style="margin-top:15px">KES 350</h2>
+    <p style="font-size:11px;color:var(--muted)">
+        Expected payout per recipient from the other 7 members.
+    </p>
+</div>
+
+</section>
+
+<!-- GROUPS -->
+<section class="page" id="groups">
+
+<div class="heading">
+    <h1>Group Progress</h1>
+    <p>Contribution and payout arrangements.</p>
+</div>
+
+<div class="section">
+    <div class="section-title">
+        <h3>Group 1 – KES 100 Round</h3>
+        <span class="badge green">Active</span>
+    </div>
+    <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+        <div><p class="stat-label">Members</p><h2>12</h2></div>
+        <div><p class="stat-label">Contribution</p><h2>KES 100</h2></div>
+    </div>
+    <p style="font-size:12px;margin:12px 0">Every Saturday</p>
+    <div class="progress"><div class="bar" style="width:33.33%"></div></div>
+    <p style="font-size:12px;margin-top:10px">4 of 12 received.</p>
+    <p style="font-size:13px;margin-top:10px"><strong>Latest recipient: Sifuna Nelima</strong></p>
+    <h3 style="color:var(--green);margin-top:10px">KES 1,100 payout</h3>
+    <p style="font-size:11px;color:var(--muted)">11 contributing members × KES 100.</p>
+</div>
+
+<div class="section">
+    <div class="section-title">
+        <h3>Group 2 – KES 200 Round</h3>
+        <span class="badge green">Active</span>
+    </div>
+    <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+        <div><p class="stat-label">Members</p><h2>14</h2></div>
+        <div><p class="stat-label">Contribution</p><h2>KES 200</h2></div>
+    </div>
+    <p style="font-size:12px;margin:12px 0">Contribution schedule to be confirmed.</p>
+    <div class="progress"><div class="bar yellow" style="width:71.43%"></div></div>
+    <p style="font-size:12px;margin-top:10px">10 of 14 received.</p>
+    <p style="font-size:13px;margin-top:10px"><strong>Latest recipient: Chrispinus W</strong></p>
+    <h3 style="color:var(--green);margin-top:10px">KES 2,600 payout</h3>
+    <p style="font-size:11px;color:var(--muted)">13 contributing members × KES 200.</p>
+</div>
+
+<div class="section">
+    <div class="section-title">
+        <h3>Group 3 – KES 50 Round</h3>
+        <span class="badge orange">Upcoming</span>
+    </div>
+    <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+        <div><p class="stat-label">Members</p><h2>8</h2></div>
+        <div><p class="stat-label">Contribution</p><h2>KES 50</h2></div>
+    </div>
+    <p style="font-size:12px;margin:12px 0">Every Monday and Thursday.</p>
+    <div class="progress"><div class="bar orange" style="width:0%"></div></div>
+    <p style="font-size:12px;margin-top:10px">0 of 8 received.</p>
+    <h3 style="color:var(--orange);margin-top:10px">KES 350 expected payout</h3>
+    <p style="font-size:11px;color:var(--muted)">7 contributing members × KES 50.</p>
+    <p style="font-size:12px;margin-top:10px">Starts Monday, 7 December 2026.</p>
+</div>
+
+</section>
+
+<!-- PAYOUTS -->
+<section class="page" id="payouts">
+
+<div class="heading">
+    <h1>Payout History</h1>
+    <p>Recorded recipients and the total amount received.</p>
+</div>
+
+<div class="section">
+    <div class="section-title">
+        <h3>Today's Payouts</h3>
+        <span class="badge green">Recorded</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Recipient</th>
+                    <th>Group</th>
+                    <th>Contribution</th>
+                    <th>Total Received</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Sifuna Nelima</td>
+                    <td>Group 1</td>
+                    <td>KES 100</td>
+                    <td><strong>KES 1,100</strong></td>
+                    <td><span class="badge green">Received</span></td>
+                </tr>
+                <tr>
+                    <td>Chrispinus W</td>
+                    <td>Group 2</td>
+                    <td>KES 200</td>
+                    <td><strong>KES 2,600</strong></td>
+                    <td><span class="badge green">Received</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title"><h3>Upcoming Payout Structure</h3></div>
+    <div class="payout">
+        <span class="badge orange">GROUP 3</span>
+        <h4>Next payout calculation</h4>
+        <div class="amount orange-text">KES 350</div>
+        <p>7 members × KES 50. Group has 8 members.</p>
+    </div>
+</div>
+
+<div class="notice">
+    Only confirmed recipients are listed in the payout history.
+    Upcoming payouts are not marked as received.
+</div>
+
+</section>
+
+<!-- SAVINGS -->
+<section class="page" id="savings">
+
+<div class="heading">
+    <h1>Savings Overview</h1>
+    <p>Anonymous savings records and loan qualification.</p>
+</div>
+
+<div class="stats">
+    <div class="card">
+        <p class="stat-label">Total Savings</p>
+        <h2 class="stat-value">KES 700</h2>
+    </div>
+    <div class="card">
+        <p class="stat-label">Savings Entries</p>
+        <h2 class="stat-value">4</h2>
+    </div>
+    <div class="card">
+        <p class="stat-label">Minimum Required</p>
+        <h2 class="stat-value">KES 200</h2>
+    </div>
+    <div class="card">
+        <p class="stat-label">Qualified Records</p>
+        <h2 class="stat-value">3 / 4</h2>
+    </div>
+</div>
+
+<div class="notice">
+    <strong>Loan qualification requirement</strong><br>
+    A member must have savings of at least KES 200 to qualify
+    to apply for a loan.
+</div>
+
+<div class="section">
+    <div class="section-title">
+        <h3>Recorded Savings</h3>
+        <small>Identities hidden</small>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Amount</th>
+                    <th>Qualification</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Saver 01</td>
+                    <td><strong>KES 250</strong></td>
+                    <td><span class="badge green">Qualified</span></td>
+                </tr>
+                <tr>
+                    <td>Saver 02</td>
+                    <td><strong>KES 200</strong></td>
+                    <td><span class="badge green">Qualified</span></td>
+                </tr>
+                <tr>
+                    <td>Saver 03</td>
+                    <td><strong>KES 50</strong></td>
+                    <td><span class="badge red">Below threshold</span></td>
+                </tr>
+                <tr>
+                    <td>Saver 04</td>
+                    <td><strong>KES 200</strong></td>
+                    <td><span class="badge green">Qualified</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title"><h3>Savings Distribution</h3></div>
+
+    <div class="progress-item">
+        <div class="progress-info"><strong>Saver 01</strong><span>KES 250</span></div>
+        <div class="progress"><div class="bar" style="width:100%"></div></div>
+    </div>
+
+    <div class="progress-item">
+        <div class="progress-info"><strong>Saver 02</strong><span>KES 200</span></div>
+        <div class="progress"><div class="bar yellow" style="width:80%"></div></div>
+    </div>
+
+    <div class="progress-item">
+        <div class="progress-info"><strong>Saver 03</strong><span>KES 50</span></div>
+        <div class="progress"><div class="bar orange" style="width:20%"></div></div>
+    </div>
+
+    <div class="progress-item">
+        <div class="progress-info"><strong>Saver 04</strong><span>KES 200</span></div>
+        <div class="progress"><div class="bar yellow" style="width:80%"></div></div>
+    </div>
+</div>
+
+<div class="section">
+    <h3 style="font-size:14px;margin-bottom:10px">Borrowers' Individual Savings</h3>
+    <p style="font-size:12px;color:var(--muted);line-height:1.7">
+        The four anonymous savings records have not been linked
+        to the named borrowers. Individual borrower savings
+        balances have not yet been supplied.
+    </p>
+</div>
+
+</section>
+
+<!-- LOANS -->
+<section class="page" id="loans">
+
+<div class="heading">
+    <h1>Loans Management</h1>
+    <p>Recorded loan beneficiaries and loan amounts.</p>
+</div>
+
+<div class="loan-total">
+    <p>Total loans issued</p>
+    <h2>KES 2,700</h2>
+    <span class="badge yellow">3 borrowers</span>
+</div>
+
+<div class="section">
+    <div class="section-title">
+        <h3>Loan Beneficiaries</h3>
+        <small>Other details hidden</small>
+    </div>
+
+    <div class="borrower">
+        <div>
+            <h4>Benjamine Jumba</h4>
+            <small>Borrower 01 · Personal details hidden</small>
+        </div>
+        <strong>KES 1,500</strong>
+    </div>
+
+    <div class="borrower">
+        <div>
+            <h4>Elvis Simiyu</h4>
+            <small>Borrower 02 · Personal details hidden</small>
+        </div>
+        <strong>KES 500</strong>
+    </div>
+
+    <div class="borrower">
+        <div>
+            <h4>Clara Wairimu</h4>
+            <small>Borrower 03 · Personal details hidden</small>
+        </div>
+        <strong>KES 700</strong>
+    </div>
+</div>
+
+<div class="notice">
+    Loan eligibility requires a minimum of KES 200 in savings.
+    Repayment details and individual savings balances are not
+    yet available.
+</div>
+
+</section>
+
+<!-- FINANCIAL SUMMARY -->
+<section class="page" id="reports">
+
+<div class="heading">
+    <h1>Financial Summary</h1>
+    <p>Consolidated financial records available to members.</p>
+</div>
+
+<div class="stats">
+    <div class="card">
+        <p class="stat-label">Savings</p>
+        <h2 class="stat-value">KES 700</h2>
+    </div>
+    <div class="card">
+        <p class="stat-label">Loans Issued</p>
+        <h2 class="stat-value">KES 2,700</h2>
+    </div>
+    <div class="card">
+        <p class="stat-label">Today's Payouts</p>
+        <h2 class="stat-value">KES 3,700</h2>
+    </div>
+    <div class="card">
+        <p class="stat-label">Upcoming Group 3 Payout</p>
+        <h2 class="stat-value">KES 350</h2>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title"><h3>Financial Breakdown</h3></div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Description</th><th>Amount</th><th>Records</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Total savings</td><td>KES 700</td><td>4 entries</td></tr>
+                <tr><td>Loans issued</td><td>KES 2,700</td><td>3 borrowers</td></tr>
+                <tr><td>Group 1 payout</td><td>KES 1,100</td><td>1 recipient</td></tr>
+                <tr><td>Group 2 payout</td><td>KES 2,600</td><td>1 recipient</td></tr>
+                <tr><td>Group 3 expected payout</td><td>KES 350</td><td>1 recipient per round</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="notice">
+    Payouts, savings and loans are separate financial categories.
+    These figures do not establish the SACCO's current cash balance.
+    Contribution collections, loan repayments and other expenses
+    must also be recorded to calculate available cash.
+</div>
+
+</section>
+
+<!-- RULES -->
+<section class="page" id="rules">
+
+<div class="heading">
+    <h1>SACCO Rules & Guidelines</h1>
+    <p>Contribution arrangements and financial requirements.</p>
+</div>
+
+<div class="section">
+    <div class="section-title"><h3>Contribution Arrangements</h3></div>
+
+    <div class="rule">
+        <div class="rule-number">01</div>
+        <div>
+            <h4>Group 1</h4>
+            <p>12 members, KES 100 every Saturday.</p>
+        </div>
+    </div>
+
+    <div class="rule">
+        <div class="rule-number">02</div>
+        <div>
+            <h4>Group 2</h4>
+            <p>14 members, KES 200 per member per payout round. Contribution schedule to be confirmed.</p>
+        </div>
+    </div>
+
+    <div class="rule">
+        <div class="rule-number">03</div>
+        <div>
+            <h4>Group 3</h4>
+            <p>8 members, KES 50 every Monday and Thursday.</p>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title"><h3>Savings & Loans</h3></div>
+
+    <div class="rule">
+        <div class="rule-number">01</div>
+        <div>
+            <h4>Minimum Savings</h4>
+            <p>At least KES 200 is required to qualify to apply for a loan.</p>
+        </div>
+    </div>
+
+    <div class="rule">
+        <div class="rule-number">02</div>
+        <div>
+            <h4>Loan Transparency</h4>
+            <p>Loan amounts and borrower names are available for viewing, while confidential details remain hidden.</p>
+        </div>
+    </div>
+
+    <div class="rule">
+        <div class="rule-number">03</div>
+        <div>
+            <h4>Member Access</h4>
+            <p>Viewers can access the available SACCO records but cannot edit financial information.</p>
+        </div>
+    </div>
+</div>
+
+</section>
+
+</div>
+
+<footer>
+    SACCO MEMBER TRANSPARENCY PORTAL<br>
+    Financial information for member viewing only.<br>
+    © 2026 SACCO Management
+</footer>
+
+</main>
+</div>
+
+<script>
+const navButtons = document.querySelectorAll(".nav-btn");
+const pages = document.querySelectorAll(".page");
+const sidebar = document.getElementById("sidebar");
+const pageTitle = document.getElementById("pageTitle");
+
+const titles = {
+    dashboard:"Dashboard",
+    groups:"Group Progress",
+    payouts:"Payout History",
+    savings:"Savings Overview",
+    loans:"Loans Management",
+    reports:"Financial Summary",
+    rules:"SACCO Rules"
+};
+
+function navigate(pageId){
+
+    pages.forEach(page => page.classList.remove("active"));
+
+    const target = document.getElementById(pageId);
+    if(!target) return;
+
+    target.classList.add("active");
+
+    navButtons.forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === pageId
+        );
+    });
+
+    pageTitle.textContent = titles[pageId];
+    sidebar.classList.remove("open");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+navButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        navigate(button.dataset.page);
+    });
+});
+
+document.getElementById("menuToggle").addEventListener("click",()=>{
+    sidebar.classList.toggle("open");
+});
+
+document.addEventListener("click",event=>{
+    const toggle=document.getElementById("menuToggle");
+
+    if(
+        window.innerWidth<=700 &&
+        !sidebar.contains(event.target) &&
+        !toggle.contains(event.target)
+    ){
+        sidebar.classList.remove("open");
+    }
+});
+</script>
+
+</body>
+</html>
